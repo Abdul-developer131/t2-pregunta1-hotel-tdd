@@ -14,13 +14,16 @@ public class HabitacionService {
     }
 
     public String registrarHabitacion(Habitacion habitacion) {
+        validarRegistro(habitacion);
+        habitacionRepository.save(habitacion);
+        return "El registro ha sido exitoso";
+    }
+
+    private void validarRegistro(Habitacion habitacion) {
         validarCamposRequeridos(habitacion);
         validarNumeroHabitacion(habitacion.getNumeroHabitacion());
         validarNombreCliente(habitacion.getNombreCliente());
         validarFechaReserva(habitacion.getFechaReserva());
-
-        habitacionRepository.save(habitacion);
-        return "El registro ha sido exitoso";
     }
 
     private void validarCamposRequeridos(Habitacion habitacion) {
