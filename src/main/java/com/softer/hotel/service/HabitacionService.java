@@ -14,6 +14,15 @@ public class HabitacionService {
     public String registrarHabitacion(Habitacion habitacion) {
         validarCamposRequeridos(habitacion);
         validarNumeroHabitacion(habitacion.getNumeroHabitacion());
+
+        long caracteresAlfabeticos = habitacion.getNombreCliente().chars()
+                .filter(Character::isLetter)
+                .count();
+        if (caracteresAlfabeticos < 4) {
+            throw new IllegalArgumentException(
+                    "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres");
+        }
+
         return null;
     }
 
