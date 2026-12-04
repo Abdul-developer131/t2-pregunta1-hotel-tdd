@@ -84,4 +84,16 @@ class HabitacionServiceTest {
         assertEquals("Debe ingresar una fecha valida", exception.getMessage());
         verify(habitacionRepository, never()).save(any());
     }
+
+    @Test
+    @DisplayName("Test 5: Debe registrar la habitacion exitosamente cuando todos los datos son validos")
+    void test5_debeRegistrarHabitacionExitosamente() {
+        Habitacion habitacion = new Habitacion("301", "Carlos Perez", LocalDate.now().plusDays(3));
+        when(habitacionRepository.save(habitacion)).thenReturn(habitacion);
+
+        String resultado = habitacionService.registrarHabitacion(habitacion);
+
+        assertEquals("El registro ha sido exitoso", resultado);
+        verify(habitacionRepository, times(1)).save(habitacion);
+    }
 }
