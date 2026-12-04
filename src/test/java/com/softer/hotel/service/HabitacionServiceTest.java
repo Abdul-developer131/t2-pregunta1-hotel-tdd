@@ -70,4 +70,18 @@ class HabitacionServiceTest {
         );
         verify(habitacionRepository, never()).save(any());
     }
+
+    @Test
+    @DisplayName("Test 4: Debe fallar cuando la fecha de reserva no es mayor a la fecha actual")
+    void test4_debeFallarCuandoFechaReservaNoEsMayorALaActual() {
+        Habitacion habitacion = new Habitacion("205", "Carlos Perez", LocalDate.now());
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> habitacionService.registrarHabitacion(habitacion)
+        );
+
+        assertEquals("Debe ingresar una fecha valida", exception.getMessage());
+        verify(habitacionRepository, never()).save(any());
+    }
 }
