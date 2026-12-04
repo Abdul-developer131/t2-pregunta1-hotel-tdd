@@ -53,4 +53,21 @@ class HabitacionServiceTest {
         assertEquals("Ingrese una habitación valida", exception.getMessage());
         verify(habitacionRepository, never()).save(any());
     }
+
+    @Test
+    @DisplayName("Test 3: Debe fallar cuando el nombre del cliente tiene menos de 4 caracteres alfabeticos")
+    void test3_debeFallarCuandoNombreClienteEsCorto() {
+        Habitacion habitacion = new Habitacion("101", "Ana", LocalDate.now().plusDays(2));
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> habitacionService.registrarHabitacion(habitacion)
+        );
+
+        assertEquals(
+                "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres",
+                exception.getMessage()
+        );
+        verify(habitacionRepository, never()).save(any());
+    }
 }
