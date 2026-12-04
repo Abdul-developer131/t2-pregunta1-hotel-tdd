@@ -18,7 +18,9 @@ public class HabitacionService {
         validarNumeroHabitacion(habitacion.getNumeroHabitacion());
         validarNombreCliente(habitacion.getNombreCliente());
         validarFechaReserva(habitacion.getFechaReserva());
-        return null;
+
+        habitacionRepository.save(habitacion);
+        return "El registro ha sido exitoso";
     }
 
     private void validarCamposRequeridos(Habitacion habitacion) {
