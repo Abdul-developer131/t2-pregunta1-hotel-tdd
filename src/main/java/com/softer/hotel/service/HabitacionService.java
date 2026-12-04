@@ -14,15 +14,7 @@ public class HabitacionService {
     public String registrarHabitacion(Habitacion habitacion) {
         validarCamposRequeridos(habitacion);
         validarNumeroHabitacion(habitacion.getNumeroHabitacion());
-
-        long caracteresAlfabeticos = habitacion.getNombreCliente().chars()
-                .filter(Character::isLetter)
-                .count();
-        if (caracteresAlfabeticos < 4) {
-            throw new IllegalArgumentException(
-                    "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres");
-        }
-
+        validarNombreCliente(habitacion.getNombreCliente());
         return null;
     }
 
@@ -38,6 +30,14 @@ public class HabitacionService {
     private void validarNumeroHabitacion(String numeroHabitacion) {
         if (!numeroHabitacion.matches("^[123][0-9]{2}$")) {
             throw new IllegalArgumentException("Ingrese una habitación valida");
+        }
+    }
+
+    private void validarNombreCliente(String nombreCliente) {
+        long letras = nombreCliente.chars().filter(Character::isLetter).count();
+        if (letras < 4) {
+            throw new IllegalArgumentException(
+                    "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres");
         }
     }
 
