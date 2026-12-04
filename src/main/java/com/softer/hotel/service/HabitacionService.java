@@ -12,12 +12,20 @@ public class HabitacionService {
     }
 
     public String registrarHabitacion(Habitacion habitacion) {
+        validarCamposRequeridos(habitacion);
+        return null;
+    }
+
+    private void validarCamposRequeridos(Habitacion habitacion) {
         if (habitacion == null
-                || habitacion.getNumeroHabitacion() == null || habitacion.getNumeroHabitacion().trim().isEmpty()
-                || habitacion.getNombreCliente() == null || habitacion.getNombreCliente().trim().isEmpty()
+                || esBlanco(habitacion.getNumeroHabitacion())
+                || esBlanco(habitacion.getNombreCliente())
                 || habitacion.getFechaReserva() == null) {
             throw new IllegalArgumentException("Debe ingresar los datos requeridos");
         }
-        return null;
+    }
+
+    private boolean esBlanco(String valor) {
+        return valor == null || valor.trim().isEmpty();
     }
 }
