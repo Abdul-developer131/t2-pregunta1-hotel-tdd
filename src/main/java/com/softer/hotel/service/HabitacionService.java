@@ -12,6 +12,12 @@ public class HabitacionService {
     }
 
     public String registrarHabitacion(Habitacion habitacion) {
+        if (habitacion == null
+                || habitacion.getNumeroHabitacion() == null || habitacion.getNumeroHabitacion().trim().isEmpty()
+                || habitacion.getNombreCliente() == null || habitacion.getNombreCliente().trim().isEmpty()
+                || habitacion.getFechaReserva() == null) {
+            throw new IllegalArgumentException("Debe ingresar los datos requeridos");
+        }
         return null;
     }
 }
