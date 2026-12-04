@@ -13,11 +13,7 @@ public class HabitacionService {
 
     public String registrarHabitacion(Habitacion habitacion) {
         validarCamposRequeridos(habitacion);
-
-        if (!habitacion.getNumeroHabitacion().matches("^[123][0-9]{2}$")) {
-            throw new IllegalArgumentException("Ingrese una habitación valida");
-        }
-
+        validarNumeroHabitacion(habitacion.getNumeroHabitacion());
         return null;
     }
 
@@ -27,6 +23,12 @@ public class HabitacionService {
                 || esBlanco(habitacion.getNombreCliente())
                 || habitacion.getFechaReserva() == null) {
             throw new IllegalArgumentException("Debe ingresar los datos requeridos");
+        }
+    }
+
+    private void validarNumeroHabitacion(String numeroHabitacion) {
+        if (!numeroHabitacion.matches("^[123][0-9]{2}$")) {
+            throw new IllegalArgumentException("Ingrese una habitación valida");
         }
     }
 
