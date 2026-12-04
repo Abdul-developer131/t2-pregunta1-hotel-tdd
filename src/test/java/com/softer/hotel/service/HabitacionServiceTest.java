@@ -39,4 +39,18 @@ class HabitacionServiceTest {
         assertEquals("Debe ingresar los datos requeridos", exception.getMessage());
         verify(habitacionRepository, never()).save(any());
     }
+
+    @Test
+    @DisplayName("Test 2: Debe fallar cuando el numero de habitacion no cumple el formato (1, 2 o 3 + 2 digitos)")
+    void test2_debeFallarCuandoNumeroHabitacionEsInvalido() {
+        Habitacion habitacion = new Habitacion("405", "Carlos Perez", LocalDate.now().plusDays(2));
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> habitacionService.registrarHabitacion(habitacion)
+        );
+
+        assertEquals("Ingrese una habitación valida", exception.getMessage());
+        verify(habitacionRepository, never()).save(any());
+    }
 }
