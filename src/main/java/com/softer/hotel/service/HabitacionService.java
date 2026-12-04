@@ -3,6 +3,8 @@ package com.softer.hotel.service;
 import com.softer.hotel.model.Habitacion;
 import com.softer.hotel.repository.HabitacionRepository;
 
+import java.time.LocalDate;
+
 public class HabitacionService {
 
     private final HabitacionRepository habitacionRepository;
@@ -15,6 +17,11 @@ public class HabitacionService {
         validarCamposRequeridos(habitacion);
         validarNumeroHabitacion(habitacion.getNumeroHabitacion());
         validarNombreCliente(habitacion.getNombreCliente());
+
+        if (!habitacion.getFechaReserva().isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("Debe ingresar una fecha valida");
+        }
+
         return null;
     }
 
